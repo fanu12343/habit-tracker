@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consistency Forge | Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --color-bg-base: #060813;
+            --color-bg-card: rgba(18, 22, 43, 0.85);
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-border-focus: rgba(99, 102, 241, 0.5);
+            --color-primary: hsl(250, 85%, 65%);
+            --color-primary-glow: hsla(250, 85%, 65%, 0.35);
+            --color-success: hsl(160, 85%, 46%);
+            --color-danger: hsl(345, 85%, 55%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --font-ui: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--color-bg-base);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, hsla(250, 85%, 65%, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, hsla(195, 85%, 48%, 0.07), transparent);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        /* Logo */
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+        }
+        .auth-logo-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--color-primary), hsl(220, 85%, 65%));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 20px var(--color-primary-glow);
+        }
+        .auth-logo-icon svg { width: 22px; height: 22px; color: #fff; }
+        .auth-logo-text h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        .auth-logo-text span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+        }
+
+        /* Card */
+        .auth-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03) inset;
+        }
+
+        /* Tabs */
+        .auth-tabs {
+            display: flex;
+            background: rgba(255,255,255,0.04);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            margin-bottom: 1.75rem;
+            gap: 4px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 0.55rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-ui);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: #fff;
+            box-shadow: 0 2px 12px var(--color-primary-glow);
+        }
+
+        /* Form */
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.45rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            display: flex;
+            pointer-events: none;
+        }
+        .input-icon svg { width: 16px; height: 16px; }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 0.9rem 0.7rem 2.5rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus {
+            border-color: var(--color-border-focus);
+            box-shadow: 0 0 0 3px hsla(250,85%,65%,0.12);
+            background: rgba(255,255,255,0.06);
+        }
+        input::placeholder { color: var(--text-muted); }
+
+        /* Submit button */
+        .btn-auth {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 0.5rem;
+            background: linear-gradient(135deg, var(--color-primary), hsl(220, 85%, 60%));
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px var(--color-primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-auth:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-auth:active { transform: translateY(0); }
+        .btn-auth:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-auth svg { width: 17px; height: 17px; }
+
+        /* Error / success messages */
+        .auth-message {
+            padding: 0.65rem 0.9rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .auth-message.show { display: flex; }
+        .auth-message.error {
+            background: hsla(345, 85%, 55%, 0.12);
+            border: 1px solid hsla(345, 85%, 55%, 0.25);
+            color: hsl(345, 85%, 70%);
+        }
+        .auth-message.success {
+            background: hsla(160, 85%, 46%, 0.12);
+            border: 1px solid hsla(160, 85%, 46%, 0.25);
+            color: hsl(160, 85%, 60%);
+        }
+        .auth-message svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+        /* Footer text */
+        .auth-footer-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .auth-footer-text strong { color: var(--color-primary); font-family: var(--font-mono); }
+
+        /* Loading spinner */
+        .spinner {
+            width: 16px; height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+        .btn-auth.loading .spinner { display: block; }
+        .btn-auth.loading .btn-label { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-logo">
+            <div class="auth-logo-icon">
+                <i data-lucide="activity"></i>
+            </div>
+            <div class="auth-logo-text">
+                <h1>Consistency Forge</h1>
+                <span>Data Analyst Edition</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tab-login">Sign In</button>
+                <button class="tab-btn" id="tab-register">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="form-login">
+                <div class="auth-message error" id="login-error">
+                    <i data-lucide="alert-circle"></i>
+                    <span id="login-error-text">Invalid email or password.</span>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i data-lucide="mail"></i></span>
+                        <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i data-lucide="lock"></i></span>
+                        <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+                    </div>
+                </div>
+                <button class="btn-auth" id="login-btn">
+                    <span class="btn-label" style="display:flex;align-items:center;gap:0.4rem;">
+                        <i data-lucide="log-in"></i> Sign In
+                    </span>
+                    <span class="spinner"></span>
+                </button>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="form-register">
+                <div class="auth-message error" id="register-error">
+                    <i data-lucide="alert-circle"></i>
+                    <span id="register-error-text">Something went wrong.</span>
+                </div>
+                <div class="auth-message success" id="register-success">
+                    <i data-lucide="check-circle"></i>
+                    <span>Account created! Signing you in…</span>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i data-lucide="mail"></i></span>
+                        <input type="email" id="register-email" placeholder="you@example.com" autocomplete="email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password <span style="color:var(--text-muted);font-weight:400;text-transform:none;">(min 6 characters)</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i data-lucide="lock"></i></span>
+                        <input type="password" id="register-password" placeholder="Choose a password" autocomplete="new-password">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i data-lucide="shield-check"></i></span>
+                        <input type="password" id="register-confirm" placeholder="Repeat your password" autocomplete="new-password">
+                    </div>
+                </div>
+                <button class="btn-auth" id="register-btn">
+                    <span class="btn-label" style="display:flex;align-items:center;gap:0.4rem;">
+                        <i data-lucide="user-plus"></i> Create Account
+                    </span>
+                    <span class="spinner"></span>
+                </button>
+            </div>
+        </div>
+
+        <p class="auth-footer-text">
+            Your data is stored securely on the server.<br>
+            <strong>Consistency Forge</strong> — Track. Reflect. Improve.
+        </p>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // --- Tab switching ---
+        document.getElementById('tab-login').addEventListener('click', () => switchTab('login'));
+        document.getElementById('tab-register').addEventListener('click', () => switchTab('register'));
+
+        function switchTab(tab) {
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+            document.getElementById('form-login').classList.toggle('active', tab === 'login');
+            document.getElementById('form-register').classList.toggle('active', tab === 'register');
+        }
+
+        // --- Login ---
+        document.getElementById('login-btn').addEventListener('click', async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('login-btn');
+            hideMsg('login-error');
+            if (!email || !password) return showError('login-error', 'login-error-text', 'Please fill in all fields.');
+            setLoading(btn, true);
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) return showError('login-error', 'login-error-text', data.error || 'Login failed.');
+                localStorage.setItem('cf_token', data.token);
+                localStorage.setItem('cf_email', data.email);
+                window.location.href = '/';
+            } catch {
+                showError('login-error', 'login-error-text', 'Network error. Try again.');
+            } finally { setLoading(btn, false); }
+        });
+
+        // Enter key for login
+        document.getElementById('login-password').addEventListener('keydown', e => {
+            if (e.key === 'Enter') document.getElementById('login-btn').click();
+        });
+
+        // --- Register ---
+        document.getElementById('register-btn').addEventListener('click', async () => {
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            const btn = document.getElementById('register-btn');
+            hideMsg('register-error'); hideMsg('register-success');
+            if (!email || !password) return showError('register-error', 'register-error-text', 'Please fill in all fields.');
+            if (password.length < 6) return showError('register-error', 'register-error-text', 'Password must be at least 6 characters.');
+            if (password !== confirm) return showError('register-error', 'register-error-text', 'Passwords do not match.');
+            setLoading(btn, true);
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) return showError('register-error', 'register-error-text', data.error || 'Registration failed.');
+                document.getElementById('register-success').classList.add('show');
+                localStorage.setItem('cf_token', data.token);
+                localStorage.setItem('cf_email', data.email);
+                setTimeout(() => window.location.href = '/', 1200);
+            } catch {
+                showError('register-error', 'register-error-text', 'Network error. Try again.');
+            } finally { setLoading(btn, false); }
+        });
+
+        function showError(msgId, textId, text) {
+            document.getElementById(textId).textContent = text;
+            document.getElementById(msgId).classList.add('show');
+        }
+        function hideMsg(msgId) { document.getElementById(msgId).classList.remove('show'); }
+        function setLoading(btn, loading) {
+            btn.disabled = loading;
+            btn.classList.toggle('loading', loading);
+        }
+
+        // If already logged in, skip to app
+        const token = localStorage.getItem('cf_token');
+        if (token) {
+            fetch('/api/me', { headers: { Authorization: 'Bearer ' + token } })
+                .then(r => { if (r.ok) window.location.href = '/'; })
+                .catch(() => {});
+        }
+    </script>
+</body>
+</html>

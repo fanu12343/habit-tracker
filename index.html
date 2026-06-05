@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consistency Forge | Premium Habit Tracker</title>
+    <meta name="description" content="A highly visual, minimal habit tracker designed to help you stay consistent and build technical and life habits.">
+    <!-- Google Fonts: Plus Jakarta Sans for premium UI, JetBrains Mono for data vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i data-lucide="activity"></i></span>
+                    <div class="logo-text">
+                        <h1>Consistency Forge</h1>
+                        <span class="logo-subtitle">Data Analyst Edition</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="nav-dashboard-btn">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-item" id="nav-history-btn">
+                    <i data-lucide="calendar"></i> History Grid
+                </button>
+                <button class="nav-item" id="nav-analytics-btn">
+                    <i data-lucide="bar-chart-2"></i> Analytics
+                </button>
+                <button class="nav-item" id="nav-settings-btn">
+                    <i data-lucide="settings"></i> Manage Habits
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar"><i data-lucide="user"></i></div>
+                    <div class="user-info">
+                        <span class="user-name">Future Analyst</span>
+                        <span class="user-status">Consistency: <span id="overall-rate-footer">0%</span></span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header bar with Date Selector and Streaks -->
+            <header class="main-header">
+                <div class="header-left">
+                    <div class="date-navigator">
+                        <button id="prev-day-btn" class="icon-btn" title="Previous Day">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <div class="date-display-wrapper">
+                            <h2 id="current-date-text">Wednesday, Jun 3, 2026</h2>
+                            <span id="date-relative-tag" class="badge">Today</span>
+                        </div>
+                        <button id="next-day-btn" class="icon-btn" title="Next Day">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                        <input type="date" id="hidden-date-picker" class="hidden-date-picker">
+                        <button id="calendar-trigger-btn" class="icon-btn" title="Select Date">
+                            <i data-lucide="calendar-range"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <!-- Quick Stats Display -->
+                    <div class="quick-stats-row">
+                        <div class="quick-stat-card" id="streak-stat-card">
+                            <div class="stat-icon flame"><i data-lucide="flame"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="current-streak-val">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                        <div class="quick-stat-card" id="best-streak-stat-card">
+                            <div class="stat-icon award"><i data-lucide="award"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="best-streak-val">0</span>
+                                <span class="stat-label">Best Streak</span>
+                            </div>
+                        </div>
+                        <div class="quick-stat-card" id="progress-stat-card">
+                            <div class="progress-ring-container">
+                                <svg class="progress-ring" width="48" height="48">
+                                    <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.08)" stroke-width="4" fill="transparent" r="20" cx="24" cy="24" />
+                                    <circle class="progress-ring-bar" id="today-progress-ring" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round" fill="transparent" r="20" cx="24" cy="24" />
+                                </svg>
+                                <span class="progress-percentage-label" id="today-progress-percentage">0%</span>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="today-completed-fraction">0/5</span>
+                                <span class="stat-label">Completed Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="content-view active">
+                <div class="dashboard-grid">
+                    <!-- Habits List Column -->
+                    <section class="habits-section">
+                        <div class="section-title-row">
+                            <h3 class="section-title"><i data-lucide="check-square"></i> Daily Action Items</h3>
+                            <span class="tip-badge">Click items to toggle completion</span>
+                        </div>
+                        <div id="habits-list-container" class="habits-list">
+                            <!-- Habits are dynamically rendered here -->
+                        </div>
+                    </section>
+
+                    <!-- Analytics Summary Column -->
+                    <section class="analytics-summary-section">
+                        <!-- Daily Quote Card -->
+                        <div class="glass-card quote-card">
+                            <div class="quote-content">
+                                <p class="quote-text">"Consistency is what transforms average into excellence. As a data analyst, consistency builds the dataset of your career."</p>
+                                <span class="quote-author">— Analyst Wisdom</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Stats Grid -->
+                        <div class="grid-2x2">
+                            <div class="glass-card compact-stat">
+                                <span class="compact-label">Weekly Adherence</span>
+                                <span class="compact-value" id="weekly-compliance-val">0%</span>
+                                <div class="mini-trend-indicator positive" id="weekly-diff-label">
+                                    <i data-lucide="trending-up"></i> +0% vs last week
+                                </div>
+                            </div>
+                            <div class="glass-card compact-stat">
+                                <span class="compact-label">Monthly Target</span>
+                                <span class="compact-value" id="monthly-adherence-val">0%</span>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar-fill" id="monthly-adherence-bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Trend Chart -->
+                        <div class="glass-card chart-card">
+                            <div class="card-header">
+                                <h4>Weekly Performance Trend</h4>
+                                <span class="chart-subtitle">Habits completed per day (7-day history)</span>
+                            </div>
+                            <div class="chart-container" id="weekly-chart-container">
+                                <!-- Dynamic SVG Line Chart -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- History Grid View -->
+            <div id="view-history" class="content-view">
+                <div class="glass-card heatmap-card">
+                    <div class="card-header-flex" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3>Monthly Consistency Heatmap</h3>
+                            <p class="section-description">A calendar-style view of your consistency. Click any day to view details on the dashboard.</p>
+                        </div>
+                        <div class="heatmap-controls" style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label for="heatmap-month-select" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Select Month:</label>
+                            <select id="heatmap-month-select" class="form-select" style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--color-border); color: #fff; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); font-family: var(--font-ui); font-size: 0.85rem; cursor: pointer; min-width: 160px;">
+                                <!-- Dynamically populated with last 12 months -->
+                            </select>
+                        </div>
+                        <div class="heatmap-legend">
+                            <span>Less</span>
+                            <div class="legend-color color-level-0"></div>
+                            <div class="legend-color color-level-1"></div>
+                            <div class="legend-color color-level-2"></div>
+                            <div class="legend-color color-level-3"></div>
+                            <div class="legend-color color-level-4"></div>
+                            <span>More</span>
+                        </div>
+                    </div>
+                    <div class="monthly-heatmaps-container" id="monthly-heatmaps-container">
+                        <!-- Monthly heatmap calendars will be rendered dynamically here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Detailed View -->
+            <div id="view-analytics" class="content-view">
+                <div class="analytics-detail-grid">
+                    <div class="glass-card large-chart-card">
+                        <h3>Detailed Completion Ratios</h3>
+                        <p class="section-description">How consistent are you for each specific habit? Identify your strengths and struggles.</p>
+                        <div class="ratio-bars-container" id="habit-ratio-bars-container">
+                            <!-- Dynamic bar breakdown of each habit's historic completion rate -->
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="content-view">
+                <div class="glass-card settings-card">
+                    <h3>Configure Habits Configuration</h3>
+                    <p class="section-description">Add new tracking habits or edit active ones. Keep your goals realistic and actionable.</p>
+                    
+                    <div class="habits-manager-layout">
+                        <!-- Add Custom Habit Form -->
+                        <div class="add-habit-form">
+                            <h4 id="add-habit-form-title">Add Custom Habit</h4>
+                            <form id="add-habit-form">
+                                <div class="form-group">
+                                    <label for="new-habit-title">Habit Title</label>
+                                    <input type="text" id="new-habit-title" required placeholder="e.g., Read Tech Blogs, Drink 3L Water">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-habit-desc">Description</label>
+                                    <input type="text" id="new-habit-desc" placeholder="e.g., Read standard Medium/Dev.to publications">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-habit-icon">Icon Representation</label>
+                                    <select id="new-habit-icon">
+                                        <option value="book-open">📖 Book/Reading</option>
+                                        <option value="droplet">💧 Water/Hydration</option>
+                                        <option value="code">💻 Coding/Programming</option>
+                                        <option value="heart">❤️ Health/Wellness</option>
+                                        <option value="briefcase">💼 Job Search</option>
+                                        <option value="users">👥 Communication/Social</option>
+                                        <option value="star">⭐ General Goal</option>
+                                    </select>
+                                </div>
+                                <div class="form-actions-row" style="display: flex; gap: 0.75rem;">
+                                    <button type="submit" class="btn btn-primary" id="add-custom-habit-btn" style="flex: 1;">Create Habit</button>
+                                    <button type="button" class="btn btn-secondary" id="cancel-edit-habit-btn" style="display: none; flex: 1;">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Active Habits Management List -->
+                        <div class="active-habits-list-wrapper">
+                            <h4>Active Habits List</h4>
+                            <div class="active-habits-list" id="active-habits-editor-list">
+                                <!-- Toggles and deletes for existing habits will go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert / Toast Messages -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
