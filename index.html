@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#060813">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="C-Forge">
+    <link rel="apple-touch-icon" href="/icon-192.png">
     <title>Consistency Forge | Premium Habit Tracker</title>
     <meta name="description" content="A highly visual, minimal habit tracker designed to help you stay consistent and build technical and life habits.">
     <!-- Google Fonts: Plus Jakarta Sans for premium UI, JetBrains Mono for data vibes -->
@@ -270,5 +277,12 @@
 
     <!-- Main Logic Script -->
     <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js")
+                .then(() => console.log("✅ Service Worker registered"))
+                .catch(e => console.log("SW error:", e));
+        }
+    </script>
 </body>
 </html>
