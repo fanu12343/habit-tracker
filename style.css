@@ -1598,3 +1598,67 @@ body {
 .monthly-heatmap-cell:hover::after {
     opacity: 1;
 }
+
+/* ============================================================
+   PWA / Mobile Fix — viewport and initial load layout
+   ============================================================ */
+
+/* Use dvh (dynamic viewport height) for mobile browsers
+   that have address bar eating into 100vh */
+@supports (height: 100dvh) {
+    .app-container {
+        min-height: 100dvh;
+    }
+    .sidebar {
+        height: 100dvh;
+    }
+}
+
+/* Prevent zoom on input focus (iOS) */
+@media (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+
+    /* Fix content cut-off on first load */
+    .main-content {
+        min-height: calc(100svh - 80px);
+        padding-top: 1rem;
+        padding-bottom: 90px;
+    }
+
+    /* Ensure page fills screen properly when installed as PWA */
+    html, body {
+        height: 100%;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+        position: relative;
+    }
+
+    /* Fix dashboard section spacing on small screens */
+    .dashboard-section {
+        margin-bottom: 1rem;
+    }
+
+    .habit-card {
+        margin-bottom: 0.75rem;
+    }
+
+    /* Safe area for phones with notch */
+    .sidebar {
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* Standalone PWA mode — hide browser chrome artifacts */
+@media (display-mode: standalone) {
+    body {
+        padding-top: env(safe-area-inset-top);
+    }
+    .sidebar {
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+}
